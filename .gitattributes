@@ -1,2 +1,6 @@
+# LF everywhere, also on Windows: the tests compare the exact text of files.
 * text=auto eol=lf
+
+# Coach 7 files are compared byte for byte.
 *.cma7 binary
+*.pdf  binary
