@@ -1,0 +1,10 @@
+\newmodelprefix{u}
+\mvar{T}{t}{0}{\s}{2}{systeem}
+\mvar{Dt}{dt}{1}{\s}{2}{systeem}
+\mvar{A}{V_A}{100}{\litre}{3}{voorraad}
+\mvar{B}{V_B}{0}{\litre}{3}{voorraad}
+\mvar{K}{k}{0.1}{\per\s}{2}{constante}
+\mrule{A}{\uA - \uK * \uA * \uDt + \uK * \uB * \uDt}
+\mrule{B}{\uB + \uK * \uA * \uDt - \uK * \uB * \uDt}
+\mrule{T}{\uT + \uDt}
+\mstop{\uT >= 60}

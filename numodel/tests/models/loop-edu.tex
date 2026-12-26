@@ -1,0 +1,15 @@
+% numodel-model 1 (numodel v0.16.0)
+\newmodelprefix[angles=radians, engine=lua, maxiter=20000]{loop}
+\mvar{T}{t}{0}{\s}{2}{system}
+\mvar{Dt}{dt}{0.1}{\s}{2}{system}
+\mvar[gridx=0, gridy=0]{A}{V_A}{100}{\litre}{3}{stock}
+\mvar[gridx=2, gridy=0]{B}{V_B}{0}{\litre}{3}{stock}
+\mvar[gridx=0, gridy=1]{P}{P}{}{\litre\per\s}{3}{aux}
+\mvar[gridx=0, gridy=2]{K}{k}{0.1}{\per\s}{2}{constant}
+\mvar[gridx=2, gridy=1]{H}{h}{}{\litre}{3}{aux}
+\mrule{P}{\loopK * \loopA}
+\mrule{H}{\loopA + \loopB}
+\mrule{A}{\loopA - \loopP * \loopDt + \loopK * \loopB * \loopDt}
+\mrule{B}{\loopB + \loopP * \loopDt - \loopK * \loopB * \loopDt}
+\mrule{T}{\loopT + \loopDt}
+\mstop{\loopT >= 1}

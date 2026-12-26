@@ -1,0 +1,9 @@
+[package]
+name = "numodel-plot"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Paul Zuurbier"]
+license = "LPPL-1.3c"
+description = "Plots on a grid of whole centimetres, with a dot on every millimetre"
+compiler = "0.14.2"
+exclude = ["examples", "tests", "numodel-plot-manual.typ", "numodel-plot-manual.pdf"]

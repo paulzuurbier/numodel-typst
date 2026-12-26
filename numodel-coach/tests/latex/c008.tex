@@ -1,0 +1,10 @@
+\newmodelprefix{w}
+\mvar[decimals=2]{T}{t}{0}{\s}{2}{system}
+\mvar{Dt}{dt}{0.5}{\s}{2}{system}
+\mvar[decimals=0]{A}{V_A}{100}{\litre}{3}{stock}
+\mvar[decimals=3]{K}{k}{0.1}{\per\s}{2}{constant}
+\mvar[decimals=1]{Q}{Q}{}{\litre\per\s}{3}{aux}
+\mrule{Q}{\wK * \wA}
+\mrule{A}{\wA - \wQ * \wDt}
+\mrule{T}{\wT + \wDt}
+\mstop{\wT >= 2}

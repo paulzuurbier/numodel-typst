@@ -1,0 +1,13 @@
+% numodel-model 1 (numodel v0.16.0)
+\newmodelprefix[angles=degrees, engine=lua, maxiter=5000]{ball}
+\mvar{T}{t}{0}{\s}{2}{systeem}
+\mvar{Dt}{dt}{0.1}{\s}{2}{systeem}
+\mvar[gridx=1, gridy=0]{V}{v}{0}{\m\per\s}{2}{voorraad}
+\mvar[gridx=3, gridy=0]{Y}{y}{100}{\m}{3}{voorraad}
+\mvar[gridx=0, gridy=1]{G}{g}{-9.81}{\m\per\s\squared}{3}{constante}
+\mvar[gridx=0, gridy=0]{A}{a}{}{\m\per\s\squared}{3}{hulp}
+\mrule{A}{\ballG * cosd(0)}
+\mrule{V}{\ballV + \ballA * \ballDt}
+\mrule{Y}{\ballY + \ballV * \ballDt}
+\mrule{T}{\ballT + \ballDt}
+\mstop{\ballY <= 0}

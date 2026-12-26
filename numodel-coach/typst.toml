@@ -1,0 +1,12 @@
+# To install numodel-coach as a package of its own: copy the folder of the
+# bundle to typst/packages/local/numodel-coach/0.1.0 and put this file there
+# in the place of the typst.toml of numodel.
+[package]
+name = "numodel-coach"
+version = "0.1.0"
+compiler = "0.14.2"
+entrypoint = "numodel-coach/lib.typ"
+authors = ["Paul Zuurbier"]
+license = "LPPL-1.3c"
+description = "Models of numodel as files for CMA Coach 7."
+exclude = ["numodel/examples", "numodel/tests", "numodel/numodel-manual.pdf", "numodel/numodel-manual.typ", "numodel-plot/tests", "numodel-plot/numodel-plot-manual.pdf", "numodel-plot/numodel-plot-manual.typ", "numodel-plot/examples", "numodel-coach/examples", "numodel-coach/tests", "numodel-coach/numodel-coach-manual.pdf", "numodel-coach/numodel-coach-manual.typ"]

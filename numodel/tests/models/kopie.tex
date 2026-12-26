@@ -1,0 +1,12 @@
+% numodel-model 1 (numodel v0.16.0)
+\newmodelprefix[angles=radians, engine=lua, maxiter=20000]{kopie}
+\mvar{T}{t}{0}{\s}{2}{system}
+\mvar{Dt}{\Delta t}{0.05}{\s}{2}{system}
+\mvar[gridx=1, gridy=0, start-format=input, decimals=2, blank]{X}{x}{3000}{\m}{3}{stock}
+\mvar[alias={x \text{?}}, flowarrow-cloud-tip=true]{V}{v}{4}{\m\per\s}{2}{stock}
+\mvar[aliasleft={k_1}, aliasright={\cdots}]{K}{k}{0.24}{\kg\per\m}{2}{constant}
+\mrule{V}{\kopieV - 0.5* \kopieV * \kopieDt}
+\mruletext{\text{(einde)}}
+\mrule{K}{\kopieK + 6 * \kopieDt}
+\mrule{T}{\kopieT + \kopieDt}
+\mstop*[alias={\text{stop}}]{\kopieT >= 2}

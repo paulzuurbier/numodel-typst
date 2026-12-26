@@ -1,0 +1,14 @@
+\newmodelprefix{w}
+\mvar{T}{t}{0}{\s}{2}{systeem}
+\mvar{Dt}{dt}{1}{\s}{2}{systeem}
+\mvar{A}{V_A}{100}{\litre}{3}{voorraad}
+\mvar{B}{V_B}{0}{\litre}{3}{voorraad}
+\mvar{K}{k}{0.1}{\per\s}{2}{constante}
+\mvar{Q}{Q}{}{\litre\per\s}{3}{hulp}
+\mvar{L}{L}{}{\litre\per\s}{3}{hulp}
+\mrule{Q}{\wK * (\wA - \wB)}
+\mrule*{L}{\wB > 30 ? 2 : 0}
+\mrule{A}{\wA - \wQ * \wDt}
+\mrule{B}{\wB + \wQ * \wDt - \wL * \wDt}
+\mrule{T}{\wT + \wDt}
+\mstop{\wT >= 60}

@@ -1,0 +1,14 @@
+% numodel-model 1 (numodel v0.16.0)
+\newmodelprefix[angles=radians, engine=lua, maxiter=20000]{pop}
+\mprovideunit{\animals}{animals}
+\mprovideunit{\kmh}{km/h}
+\mvar{T}{t}{0}{\s}{2}{system}
+\mvar{Dt}{dt}{1}{\s}{2}{system}
+\mvar{N}{N}{10}{\animals}{2}{stock}
+\mvar{G}{g}{0.1}{\per\s}{2}{constant}
+\mvar{V}{v}{30}{\kmh}{2}{constant}
+\mvar{W}{W}{}{\animals\per\s}{2}{aux}
+\mrule{W}{\popG * \popN}
+\mrule{N}{\popN + \popW * \popDt}
+\mrule{T}{\popT + \popDt}
+\mstop{\popT >= 3}

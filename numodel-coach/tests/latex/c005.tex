@@ -1,0 +1,16 @@
+\mprovideunit{\dieren}{dieren}
+\newmodelprefix[angles=degrees]{k}
+\mvar{T}{t}{0}{\s}{2}{systeem}
+\mvar{Dt}{dt}{0.1}{\s}{2}{systeem}
+\mvar{A}{alfa}{40}{}{3}{constante}
+\mvar{B}{b}{0.5}{}{3}{constante}
+\mvar{N}{N}{100}{\dieren}{3}{voorraad}
+\mvar{R}{r}{0.1}{\per\dieren\per\day}{3}{constante}
+\mvar{X}{x}{}{}{3}{hulp}
+\mvar{Y}{y}{}{}{3}{hulp}
+\mvar{Z}{z}{}{}{3}{hulp}
+\mrule{X}{cosd(\kA) + sin(\kB)}
+\mrule{Y}{cot(\kB) + cscd(\kA)}
+\mrule{Z}{asind(\kB) + atan(\kB)}
+\mrule{T}{\kT + \kDt}
+\mstop{\kT >= 1}

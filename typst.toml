@@ -1,0 +1,11 @@
+[package]
+name = "numodel"
+version = "0.1.0"
+compiler = "0.14.2"
+entrypoint = "numodel/lib.typ"
+authors = ["Paul Zuurbier"]
+license = "LPPL-1.3c"
+description = "Numerical models as in secondary-school physics: text model, graphical model, diagrams and tables, computed by the document."
+categories = ["visualization"]
+disciplines = ["physics", "biology", "chemistry", "education", "mathematics"]
+exclude = ["numodel-coach", "numodel/examples", "numodel/tests", "numodel/numodel-manual.pdf", "numodel/numodel-manual.typ", "numodel-plot/tests", "numodel-plot/numodel-plot-manual.pdf", "numodel-plot/numodel-plot-manual.typ", "numodel-plot/examples"]

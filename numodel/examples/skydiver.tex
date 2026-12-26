@@ -1,0 +1,23 @@
+% numodel-model 1 (numodel v0.16.0)
+\newmodelprefix[angles=radians, engine=lua, maxiter=20000]{jump}
+\mvar{T}{t}{0}{\s}{2}{system}
+\mvar{Dt}{\Delta t}{0.05}{\s}{2}{system}
+\mvar{M}{m}{80}{\kg}{2}{constant}
+\mvar{G}{g}{9.81}{\m\per\s\squared}{3}{constant}
+\mvar{K}{k}{0.24}{\kg\per\m}{2}{aux}
+\mvar{Fz}{F_{\text{z}}}{}{\N}{3}{aux}
+\mvar{Fd}{F_{\text{d}}}{}{\N}{3}{aux}
+\mvar{A}{a}{}{\m\per\s\squared}{3}{aux}
+\mvar{V}{v}{0}{\m\per\s}{3}{stock}
+\mvar{H}{h}{1000}{\m}{3}{stock}
+\mrule*{K}{\jumpH < 600 ? 14 : 0.24}
+\mrule{Fz}{\jumpM * \jumpG}
+\mrule{Fd}{\jumpK * \jumpV^2}
+\mrule{A}{(\jumpFz - \jumpFd) / \jumpM}
+\mrule{V}{\jumpV + \jumpA * \jumpDt}
+\mrule{H}{\jumpH - \jumpV * \jumpDt}
+\mrule{T}{\jumpT + \jumpDt}
+\mstop{\jumpH <= 0}
+\begin{modelinstruction}
+A skydiver of \qty{80}{\kg} jumps from \qty{1000}{\m} and opens the parachute at $h = \qty{600}{\m}$.
+\end{modelinstruction}

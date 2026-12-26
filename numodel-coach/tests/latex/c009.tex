@@ -1,0 +1,9 @@
+\newmodelprefix[method=rk4]{r}
+\mvar{T}{t}{0}{\s}{2}{systeem}
+\mvar{Dt}{dt}{1}{\s}{2}{systeem}
+\mvar{A}{V_A}{100}{\litre}{3}{voorraad}
+\mvar{Q}{Q}{}{\litre\per\s}{3}{hulp}
+\mrule{Q}{0.1 * \rA}
+\mrule{A}{\rA - \rQ * \rDt}
+\mrule{T}{\rT + \rDt}
+\mstop{\rT >= 60}
