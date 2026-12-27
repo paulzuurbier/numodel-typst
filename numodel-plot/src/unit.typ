@@ -285,7 +285,8 @@
     n.sign.replace("-", "\u{2212}")
     digits(n.int, n.dec, sep: sep, from: 5)
     if n.unc != "" { "(" + n.unc + ")" }
-    if n.exponent != 0 { $thin times thin$.body }
+    // Class "normal": as an operator the dot may end a line.
+    if n.exponent != 0 { $med class("normal", dot.op) med$.body }
   }
   if n.exponent != 0 { math.attach("10", t: str(n.exponent)) }
 }

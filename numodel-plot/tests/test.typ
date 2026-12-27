@@ -103,6 +103,12 @@
 #qtyPlain("", "m"), #qtyPlain("1e3", "m"), #qtyPlain("1e3", "m", prefix-mode: "combine-exponent"),
 #qtyPlain("-12345.6789", "m/s"), #qtyPlain("2.5(1)e-3", "kg"), #qtyPlain(500, "W"), #qtyPlain("30", "°")
 
+// A quantity is never split at the dot, however narrow the column.
+#context for (number, unit) in (("4.41e-19", "J"), ("1e5", "Pa"), ("12345.6", "m/s^2")) {
+  let body = math.equation(quantity-content(parse-number(number) + (keep: true), parse-unit(unit)))
+  equal(measure(body, width: 1mm).height, measure(body).height, number, unit)
+}
+
 = p004: units with their own order of magnitude
 
 #for unit in (

@@ -233,10 +233,10 @@ x := 0.1        'm
 )
 #let start(model, name, ..keys) = text-of(start-content(model.numodel.vars.at(name), current(keys.named())))
 #context {
-  equal(("H", "L", "S", "K", "E").map(n => start(p, n)), ("3.00 × 10^3 m", "6.0 × 10^2 m", "3000 m", "6.00 N m^-1", "1.5 × 10^-3 m"))
+  equal(("H", "L", "S", "K", "E").map(n => start(p, n)), ("3.00 ⋅ 10^3 m", "6.0 ⋅ 10^2 m", "3000 m", "6.00 N m^-1", "1.5 ⋅ 10^-3 m"))
   equal(
     ("H", "L", "R", "K", "Z").map(n => start(p, n, start-format: "input")),
-    ("3000 m", "600 m", "3.00 × 10^3 m", "6.00 N m^-1", "0.50 m"),
+    ("3000 m", "600 m", "3.00 ⋅ 10^3 m", "6.00 N m^-1", "0.50 m"),
   )
   equal(start(p, "Z", syntax: "NL"), "0,5 m")
   equal(start(p, "K", per-mode: "symbol"), "6.00 N/m")
@@ -524,7 +524,7 @@ Second paragraph.
 #context {
   equal(
     mvars(n).map(name => start(n, name)),
-    ("3000.00 m", "10 m s^-2", "0.000 123 m", "0.00 m", "12 345 678 m", "1.2 × 10^-4 m", "3000 m", "6.00 m"),
+    ("3000.00 m", "10 m s^-2", "0.000 123 m", "0.00 m", "12 345 678 m", "1.2 ⋅ 10^-4 m", "3000 m", "6.00 m"),
   )
   let pre(name) = { let v = n.numodel.vars.at(name); text-of(prefixed-content(v.value, v.digits, v.atoms, current((:)))) }
   equal((pre("H"), pre("F")), ("3.00 km", "120 μm"))
@@ -533,8 +533,8 @@ Second paragraph.
     (0.05, "cm^3", "50 mm^3"), (0.005, "1/m", "5.0 km^-1"), (5e4, "kg", "50 Mg"), (5e-4, "kg", "500 mg"), (5e4, "m/s", "50 km s^-1"),
     (0.05, "kg/m^3", "50 g m^-3"), (999.6, "m", "1.0 km"), (0, "m", "0 m"), (-1500, "W", "-1.5 kW"),
     // Where siunitx has no prefix, or one that nobody uses.
-    (3000, "m^2", "3.0 × 10^3 m^2"), (0.05, "cm", "500 μm"), (5000, "cm", "50 m"), (5e4, "°C", "5.0 × 10^4 °C"), (5e4, "h", "5.0 × 10^4 h"),
-    (5e4, "", "5.0 × 10^4"),
+    (3000, "m^2", "3.0 ⋅ 10^3 m^2"), (0.05, "cm", "500 μm"), (5000, "cm", "50 m"), (5e4, "°C", "5.0 ⋅ 10^4 °C"), (5e4, "h", "5.0 ⋅ 10^4 h"),
+    (5e4, "", "5.0 ⋅ 10^4"),
   ) { equal(text-of(prefixed-content(x, 2, parse-unit(unit), current((:)))), expected, x, unit) }
 }
 
